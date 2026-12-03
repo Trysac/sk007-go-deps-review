@@ -1,0 +1,5 @@
+module github.com/acme/moda
+
+go 1.23
+
+require github.com/acme/core v1.4.0

@@ -1,0 +1,8 @@
+module github.com/acme/app
+
+go 1.23
+
+require (
+	github.com/acme/verified v1.1.0
+	github.com/acme/unverified v1.4.2
+)

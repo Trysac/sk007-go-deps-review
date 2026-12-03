@@ -1,23 +1,16 @@
-# Security notes
+# Security & Threat Model
 
-## Threat model
+## Threat Model
 
-`github.com/Trysac/sk007-go-deps-review` is a pure library without I/O. The main risks are:
+`go-deps-review` performs static analysis on local manifests. 
 
-- **Supply chain**: a compromised dependency or CI action. Mitigation: standard library only,
-  `go.sum` verification, `govulncheck` in the local gates, Dependabot weekly updates, actions
-  pinned by commit SHA, minimal workflow permissions.
-- **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
-  and in CI; `.env` files are git-ignored.
-- **Insecure code**: disabled TLS verification, weak crypto, command injection. Mitigation: a
-  `security` gate (gosec, high severity fails, `#nosec` ignored); fix the code instead of silencing
-  it.
-- **Untrusted input**: callers may pass hostile strings. Mitigation: validate input and return
-  explicit errors; never use `unsafe` or `os/exec` with untrusted data.
+### Defended
 
-## Publishing
+- **Network Isolation**: The tool contains no network-capable code and cannot contact external registries.
+- **Resource Exhaustion**: Analysis is constrained by a hardcoded 4 MiB limit per file, preventing memory exhaustion attacks.
+- **Malicious Manifests**: The tool treats `go.mod` and `go.sum` as untrusted text, performing string parsing without invoking the Go toolchain or shell commands.
 
-Releases are git tags served through the Go module proxy and checksum database. No registry token
-is stored in the repository.
+### Not Defended
 
-To report a vulnerability, see [SECURITY.md](../SECURITY.md).
+- **Indirect Execution**: The tool does not execute the target code; it does not protect against vulnerabilities within the code itself (users should use `govulncheck` for that).
+- **Filesystem Integrity**: The tool assumes read-only access to the target; it does not defend against concurrent filesystem modification during analysis.

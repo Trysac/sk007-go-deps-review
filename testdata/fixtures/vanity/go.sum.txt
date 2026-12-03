@@ -1,0 +1,2 @@
+custom.vanity.example/pkg/auth v1.2.3 h1:eeee=
+custom.vanity.example/pkg/auth v1.2.3/go.mod h1:ffff=

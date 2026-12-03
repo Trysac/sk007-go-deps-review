@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added offline Go dependency reviewer (`godepsreview` library, `go-deps-review` CLI, and Lite/Pro agent skills) implementing rules SK007-R01 through SK007-R07 with JSON and Markdown output.
 - Initial project structure from the factory utility template.

@@ -1,0 +1,7 @@
+module github.com/acme/app
+
+go 1.23
+
+require (
+	github.com/acme/experimental v0.0.0-20240102030405-abcdef012345
+)
