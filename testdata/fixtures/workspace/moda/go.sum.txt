@@ -1,0 +1,2 @@
+github.com/acme/core v1.4.0 h1:9999=
+github.com/acme/core v1.4.0/go.mod h1:0000=

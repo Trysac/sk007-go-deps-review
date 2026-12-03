@@ -1,55 +1,40 @@
 # go-deps-review
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/Trysac/sk007-go-deps-review.svg)](https://pkg.go.dev/github.com/Trysac/sk007-go-deps-review)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk007-go-deps-review/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk007-go-deps-review/actions/workflows/ci.yml)
-
-Review Go dependencies offline from go.mod and go.sum: replace directives, vanity imports, pseudo-versions, retracted or deprecated modules, licenses
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Offline Go dependency reviewer for `go.mod`, `go.sum`, `go.work`, and `vendor/` metadata. Detects risky `replace` directives, pseudo-versions, missing checksums, unknown vanity imports, direct `v0.x` dependencies, disallowed vendor licenses, and `retract` or `Deprecated` notices without network calls.
 
 ## Install
 
-```sh
-go get github.com/Trysac/sk007-go-deps-review
+```bash
+go install github.com/Trysac/sk007-go-deps-review/cmd/go-deps-review@latest
 ```
-
-Requires Go 1.23 or newer. No dependencies outside the standard library.
 
 ## Usage
 
-```go
-package main
+Run a scan against a directory containing `go.mod` or `go.work`:
 
-import (
-	"errors"
-	"fmt"
-
-	"github.com/Trysac/sk007-go-deps-review"
-)
-
-func main() {
-	// Normalize trims surrounding whitespace and lower-cases the text.
-	out, _ := godepsreview.Normalize("  Hello World ")
-	fmt.Println(out) // -> "hello world"
-
-	// Blank input is rejected explicitly instead of returning an empty string.
-	if _, err := godepsreview.Normalize("   "); errors.Is(err, godepsreview.ErrBlank) {
-		fmt.Println("rejected:", err)
-	}
-}
+```bash
+go-deps-review scan . --format json --fail-on medium
 ```
 
-## Documentation
+Programmatic Go usage:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```go
+import "github.com/Trysac/sk007-go-deps-review/godepsreview"
 
-## License
+rep, err := godepsreview.Scan(".", godepsreview.Options{Format: "json"})
+if err != nil {
+	log.Fatal(err)
+}
+out, _ := godepsreview.FormatJSON(rep)
+fmt.Println(string(out))
+```
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | No findings at or above configured severity |
+| `1` | One or more findings met or exceeded severity |
+| `2` | Usage error (invalid flags, missing manifests) |
+
+See [docs/SECURITY.md](docs/SECURITY.md) for the threat model.

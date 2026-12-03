@@ -1,0 +1,2 @@
+github.com/acme/legacy v1.3.0 h1:7777=
+github.com/acme/legacy v1.3.0/go.mod h1:8888=

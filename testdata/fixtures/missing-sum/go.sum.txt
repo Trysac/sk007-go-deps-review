@@ -1,0 +1,2 @@
+github.com/acme/verified v1.1.0 h1:cccc=
+github.com/acme/verified v1.1.0/go.mod h1:dddd=

@@ -1,0 +1,5 @@
+module github.com/acme/modb
+
+go 1.23
+
+require github.com/acme/exp v0.0.0-20240202020202-123456abcdef

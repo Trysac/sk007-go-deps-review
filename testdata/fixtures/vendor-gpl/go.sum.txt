@@ -1,0 +1,2 @@
+github.com/acme/copyleft v1.0.0 h1:5555=
+github.com/acme/copyleft v1.0.0/go.mod h1:6666=

@@ -1,0 +1,4 @@
+github.com/acme/unstable v0.4.2 h1:1111=
+github.com/acme/unstable v0.4.2/go.mod h1:2222=
+github.com/acme/indirect-v0 v0.2.1 h1:3333=
+github.com/acme/indirect-v0 v0.2.1/go.mod h1:4444=

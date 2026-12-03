@@ -1,0 +1,13 @@
+// Deprecated: use github.com/acme/app-v2 instead.
+module github.com/acme/app
+
+go 1.23
+
+retract (
+	v1.0.0 // Published accidentally
+)
+
+require (
+	// Deprecated: legacy client
+	github.com/acme/legacy v1.3.0
+)

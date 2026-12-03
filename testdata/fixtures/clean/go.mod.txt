@@ -1,0 +1,8 @@
+module github.com/acme/cleanapp
+
+go 1.23
+
+require (
+	github.com/acme/core v1.4.0
+	golang.org/x/sync v0.8.0 // indirect
+)

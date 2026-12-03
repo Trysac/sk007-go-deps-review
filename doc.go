@@ -1,5 +1,7 @@
-// Package godepsreview is a small, dependency-free Go library: Review Go dependencies offline from go.mod and go.sum: replace directives, vanity imports, pseudo-versions, retracted or deprecated modules, licenses
+// Package godepsreview analyzes Go module files (go.mod, go.sum, go.work,
+// and vendor metadata) offline to surface dependency supply-chain and
+// licensing risks.
 //
-// The public API is every exported identifier of this root package. Functions are pure: they do
-// no I/O, keep no global mutable state and report invalid input through returned errors.
+// It evaluates seven deterministic rules (SK007-R01 through SK007-R07) without
+// network access or code execution, producing stable JSON or Markdown reports.
 package godepsreview

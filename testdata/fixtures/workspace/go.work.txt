@@ -1,0 +1,8 @@
+go 1.23
+
+use (
+	./moda
+	./modb
+)
+
+replace github.com/acme/shared => ../local-shared

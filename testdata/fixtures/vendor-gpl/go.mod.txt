@@ -1,0 +1,5 @@
+module github.com/acme/app
+
+go 1.23
+
+require github.com/acme/copyleft v1.0.0
