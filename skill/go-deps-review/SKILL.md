@@ -1,6 +1,8 @@
 ---
 name: go-deps-review
 description: "Review Go dependencies offline from go.mod and go.sum: replace directives, vanity imports, pseudo-versions, retracted or deprecated modules, licenses. Produces a risk report; govulncheck is suggested, not run."
+metadata:
+  version: "1.0.0"
 ---
 
 # Go Dependencies Review (Lite)
@@ -13,6 +15,14 @@ Offline review skill for Go module manifests (`go.mod` and `go.sum`). This Lite 
 - "Are there dangerous `replace` directives?"
 - "Check if any dependencies use pseudo-versions or are missing from `go.sum`"
 - "Prepare a quick offline check before merging a dependency PR"
+
+## When NOT to use
+
+- Known CVEs in Go modules: this review only suggests govulncheck; run `govulncheck ./...` yourself for vulnerability data.
+- Maven, Gradle or NuGet manifests: use jvm-dotnet-deps-review.
+- Checking whether an imported package exists at all or was hallucinated by an assistant: use hallucinated-dependency-check.
+- Projects without go.mod and go.sum (GOPATH-era code or vendored copies only): the review reads those two files and nothing else.
+- A legal license opinion: the license hints are heuristics for triage, not a compliance verdict.
 
 ## Agent Flow
 
